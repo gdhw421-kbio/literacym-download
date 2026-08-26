@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiteracyM</title>
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --brand: #E6293B;
+    --ink: #1c1c1e;
+    --bg: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .icon {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    box-shadow: 0 4px 20px rgba(230, 41, 59, .25);
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  h1 .en { color: var(--brand); }
+  .badges {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+  .store-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 220px;
+    padding: 11px 20px;
+    background: #000;
+    color: #fff;
+    border-radius: 12px;
+    text-decoration: none;
+    text-align: left;
+    transition: transform .15s ease, opacity .15s ease;
+  }
+  .store-btn:active { transform: scale(.97); opacity: .85; }
+  .store-btn svg { width: 28px; height: 28px; flex-shrink: 0; }
+  .store-btn .txt small {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    opacity: .8;
+  }
+  .store-btn .txt strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-top: 1px;
+  }
+  .spinner {
+    margin-top: 28px;
+    width: 22px;
+    height: 22px;
+    border: 3px solid rgba(230, 41, 59, .2);
+    border-top-color: var(--brand);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+    display: none;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  footer {
+    margin-top: 48px;
+    font-size: 12px;
+    color: #b0b0b5;
+  }
+  @media (min-width: 600px) {
+    .badges { flex-direction: row; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+  <img class="icon" src="icon.png" alt="LiteracyM" onerror="this.style.display='none'">
+
+  <h1>리터러시M<br><span class="en">LiteracyM</span></h1>
+
+  <div class="badges">
+    <a class="store-btn" id="ios-link" href="https://apps.apple.com/kr/app/id1596853353">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+      </svg>
+      <span class="txt"><small>Download on the</small><strong>App Store</strong></span>
+    </a>
+    <a class="store-btn" id="aos-link" href="https://play.google.com/store/apps/details?id=io.kbiohc.literacym">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#00D7FE" d="M3.6 1.8 13.7 12 3.6 22.2c-.37-.2-.6-.6-.6-1.1V2.9c0-.5.23-.9.6-1.1z"/>
+        <path fill="#FFCE00" d="m17.4 8.3-3 3L4.3 1.4c.2-.1.5-.1.8.05l12.3 6.85z"/>
+        <path fill="#FF3A44" d="M17.4 15.7 5.1 22.55c-.3.15-.6.15-.8.05l10.1-9.9 3 3z"/>
+        <path fill="#00F076" d="m21 10.3-3.6-2-3.2 3.7 3.2 3.7 3.6-2c1.1-.62 1.1-2.78 0-3.4z"/>
+      </svg>
+      <span class="txt"><small>GET IT ON</small><strong>Google Play</strong></span>
+    </a>
+  </div>
+
+  <div class="spinner" id="spinner" aria-hidden="true"></div>
+
+  <footer>&copy; KBioHealthcare Inc.</footer>
+
+<script>
+  // 모바일 기기 자동 이동 (원치 않으면 false로 변경)
+  var AUTO_REDIRECT = true;
+
+  var IOS_URL = document.getElementById('ios-link').href;
+  var AOS_URL = document.getElementById('aos-link').href;
+
+  if (AUTO_REDIRECT) {
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // iPadOS
+    var isAndroid = /Android/i.test(ua);
+
+    if (isIOS || isAndroid) {
+      document.getElementById('spinner').style.display = 'block';
+      setTimeout(function () {
+        window.location.href = isIOS ? IOS_URL : AOS_URL;
+      }, 400);
+    }
+  }
+</script>
+
+</body>
+</html>
