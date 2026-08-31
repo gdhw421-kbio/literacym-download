@@ -94,6 +94,10 @@
   @media (min-width: 600px) {
     .badges { flex-direction: row; gap: 16px; }
   }
+  /* 자동 이동 중: 로고만 남기고 나머지 숨김 */
+  body.redirecting h1,
+  body.redirecting .badges,
+  body.redirecting footer { display: none; }
 </style>
 </head>
 <body>
@@ -138,10 +142,25 @@
     var isAndroid = /Android/i.test(ua);
 
     if (isIOS || isAndroid) {
+      // 로고만 남기고 나머지 숨김
+      document.body.classList.add('redirecting');
       document.getElementById('spinner').style.display = 'block';
+
       setTimeout(function () {
         window.location.href = isIOS ? IOS_URL : AOS_URL;
       }, 400);
+
+      // 이동 실패(인앱 브라우저 등) 대비: 2.5초 후 전체 화면 복구
+      setTimeout(function () {
+        document.body.classList.remove('redirecting');
+        document.getElementById('spinner').style.display = 'none';
+      }, 2500);
+
+      // 스토어에서 뒤로가기로 돌아온 경우에도 복구
+      window.addEventListener('pageshow', function () {
+        document.body.classList.remove('redirecting');
+        document.getElementById('spinner').style.display = 'none';
+      });
     }
   }
 </script>
